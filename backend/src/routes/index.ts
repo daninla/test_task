@@ -3,7 +3,6 @@ import authRouter from "./authRouter.js";
 import taskRouter from "./taskRouter.js";
 
 const router = Router();
-
 router.use("/auth", authRouter);
 router.use("/tasks", taskRouter);
 
