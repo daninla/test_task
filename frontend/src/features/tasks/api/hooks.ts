@@ -2,10 +2,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createTask, deleteTask, getTasks, updateTask, type TaskInput } from './tasks';
 import type { TaskStatus } from '@/types';
 
-export function useTasks(status?: TaskStatus) {
+export function useTasks(status?: TaskStatus, enabled = true) {
   return useQuery({
     queryKey: ['tasks', status ?? 'all'],
     queryFn: () => getTasks(status),
+    enabled,
   });
 }
 

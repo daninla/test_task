@@ -20,8 +20,8 @@ export default function TaskManager() {
   const [filter, setFilter] = useState<TaskStatus | "all">("all");
   const [editor, setEditor] = useState<"new" | Task | null>(null);
   const [notice, setNotice] = useState("");
-  const summary = useTasks();
-  const tasksQuery = useTasks(filter === "all" ? undefined : filter);
+  const summary = useTasks(undefined, Boolean(user));
+  const tasksQuery = useTasks(filter === "all" ? undefined : filter, Boolean(user));
   const actions = useTaskActions(
     (message) => {
       setEditor(null);
