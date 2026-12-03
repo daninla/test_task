@@ -4,13 +4,13 @@ import { QueryProvider } from '@/providers/query-provider';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Task Manager',
-  description: 'Manage your tasks in one place.',
+  title: 'Мої завдання',
+  description: 'Простий список ваших завдань.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="ru">
+    <html lang="uk">
       <body><QueryProvider>{children}</QueryProvider></body>
     </html>
   );

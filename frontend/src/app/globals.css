@@ -1,27 +1,22 @@
 :root {
-  color-scheme: light;
-  --ink: #17221e;
-  --muted: #6c7771;
-  --accent: #31765b;
-  --paper: #f4f6f2;
-  --line: #e3e9e2;
+  --ink: #202820;
+  --muted: #657166;
+  --green: #367b54;
+  --green-dark: #286642;
+  --line: #e4e9e3;
+  --canvas: #f6f8f5;
 }
 
 * { box-sizing: border-box; }
 html, body { min-height: 100%; margin: 0; }
-body {
-  background: radial-gradient(ellipse at 50% -20%, #e2eee5 0, transparent 55%), var(--paper);
-  color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
-}
-.page-shell { min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; }
-.welcome-card {
-  width: min(100%, 720px); padding: clamp(30px, 7vw, 64px);
-  border: 1px solid var(--line); border-radius: 28px; background: rgba(255,255,255,.88);
-  box-shadow: 0 24px 80px rgba(33, 59, 43, .08);
-}
-.eyebrow { margin: 0 0 18px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .16em; }
-h1 { max-width: 540px; margin: 0; font-size: clamp(36px, 7vw, 58px); line-height: 1.04; letter-spacing: -.045em; }
-.intro { max-width: 500px; margin: 22px 0 30px; color: var(--muted); font-size: 17px; line-height: 1.65; }
-.status-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.status-row span { padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fbfcfa; color: #536159; font-size: 13px; }
+body { background: var(--canvas); color: var(--ink); font-family: Arial, Helvetica, sans-serif; font-size: 16px; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .6; }
+.button { border: 1px solid transparent; border-radius: 9px; padding: 12px 17px; font-weight: 600; transition: background .15s ease; }
+.button-primary { color: #fff; background: var(--green); }
+.button-primary:hover { background: var(--green-dark); }
+.button-secondary { color: #38463a; background: #fff; border-color: var(--line); }
+.button-secondary:hover { background: #f1f5f0; }
+.button-danger { color: #a33f37; background: #fff; border-color: #f0d9d6; }
+.button-danger:hover { background: #fff3f1; }

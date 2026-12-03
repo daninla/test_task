@@ -1,0 +1,3 @@
+.filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 9px 13px; color: #465147; background: #f5f7f4; border: 1px solid transparent; border-radius: 8px; font-size: 15px; }
+.active { color: var(--green-dark); background: #eaf3eb; border-color: #d7e7d9; font-weight: 700; }
