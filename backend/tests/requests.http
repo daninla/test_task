@@ -1,0 +1,93 @@
+@baseUrl = http://localhost:5000/api
+@email = abb@ffa.com
+@password = 123456
+@taskId = 1
+
+###
+
+# @name register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###
+
+@token = {{register.response.body.token}}
+
+###
+
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###
+
+GET {{baseUrl}}/tasks
+
+###
+
+# @name createTask
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Купити чай",
+  "description": "Да Хун Пао",
+  "status": "todo"
+}
+
+###
+
+@createdId = {{createTask.response.body.id}}
+
+###
+
+GET {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
+
+###
+
+GET {{baseUrl}}/tasks?status=done
+Authorization: Bearer {{token}}
+
+###
+
+GET {{baseUrl}}/tasks/{{createdId}}
+Authorization: Bearer {{token}}
+
+###
+
+PUT {{baseUrl}}/tasks/{{createdId}}
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Купити чай (оновлено)",
+  "description": "Улун зі скель Уї",
+  "status": "done"
+}
+
+###
+
+DELETE {{baseUrl}}/tasks/{{createdId}}
+Authorization: Bearer {{token}}
+
+###
+
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": ""
+}

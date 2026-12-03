@@ -1,1 +1,1 @@
-export const STATUSES = ['todo', 'in progress', 'done'];
+export const STATUSES = ["todo", "in_progress", "done"];
