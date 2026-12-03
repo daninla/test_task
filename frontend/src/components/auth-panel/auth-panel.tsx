@@ -4,7 +4,7 @@ import { useState, type SubmitEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { login, register, type Credentials } from "@/features/auth/api/auth";
 import { saveSession } from "@/lib/auth/session";
-import styles from './auth-panel.module.css';
+import styles from "./auth-panel.module.css";
 
 export default function AuthPanel() {
   const [mode, setMode] = useState<"login" | "register">("login");
